@@ -1,0 +1,75 @@
+/* ============================
+   Memphis Dash — Stylesheet
+   ============================ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #07060e;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, #140f2a 0%, #07060e 70%);
+}
+
+#gameWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#gameCanvas {
+    display: block;
+    border: 2px solid rgba(255, 107, 53, 0.25);
+    border-radius: 10px;
+    box-shadow:
+        0 0 30px rgba(255, 107, 53, 0.12),
+        0 0 80px rgba(255, 107, 53, 0.06),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
+    max-width: 95vw;
+    max-height: 85vh;
+    cursor: pointer;
+    image-rendering: auto;
+}
+
+#mobileHint {
+    display: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #mobileHint {
+        display: block;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+/* Prevent zoom on double-tap on mobile */
+canvas {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
